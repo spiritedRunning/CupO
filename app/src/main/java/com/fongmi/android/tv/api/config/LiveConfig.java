@@ -187,7 +187,15 @@ public class LiveConfig extends BaseConfig {
     private void initLive(Config config, JsonObject object) {
         String spider = Json.safeString(object, "spider");
         BaseLoader.get().parseJar(spider, false);
-        setLives(Json.safeListElement(object, "lives").stream().map(e -> Live.objectFrom(e, spider)).distinct().collect(Collectors.toCollection(ArrayList::new)));
+        List<Live> merged = new ArrayList<>();
+        merged.add(new Live("央视卫视苏州地方台 (主线)", "https://gh-proxy.org/https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv4/result.m3u"));
+        merged.add(new Live("央视卫视综合 (备用1)", "https://gh-proxy.org/https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u"));
+        merged.add(new Live("APTV 精选直播 (备用2)", "https://down.nigx.cn/raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"));
+        for (com.google.gson.JsonElement e : Json.safeListElement(object, "lives")) {
+            Live item = Live.objectFrom(e, spider);
+            if (!item.getName().isEmpty() && !merged.contains(item)) merged.add(item);
+        }
+        setLives(merged);
         Map<String, Live> items = Live.findAll().stream().collect(Collectors.toMap(Live::getName, Function.identity()));
         getLives().forEach(live -> live.sync(items.get(live.getName())));
         setHome(config, getLives().isEmpty() ? new Live() : getLives().stream().filter(item -> item.getName().equals(config.getHome())).findFirst().orElse(getLives().get(0)), false);
