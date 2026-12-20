@@ -302,7 +302,7 @@
                 android:alpha="0"
                 android:duplicateParentState="true"
                 android:singleLine="true"
-                android:text="直播"
+                android:text="电视"
                 android:textColor="@color/cupo_nav_item_text"
                 android:textSize="14sp"
                 android:textStyle="bold" />
