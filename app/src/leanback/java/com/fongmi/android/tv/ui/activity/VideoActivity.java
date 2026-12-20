@@ -7,6 +7,7 @@ import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.Html;
+import androidx.core.text.HtmlCompat;
 import android.text.TextUtils;
 import android.text.style.ClickableSpan;
 import android.view.KeyEvent;
@@ -586,7 +587,7 @@ public class VideoActivity extends PlaybackActivity implements CustomKeyDownVod.
 
     private String cleanHtmlOverview(String raw) {
         if (TextUtils.isEmpty(raw)) return "";
-        String plain = Html.fromHtml(raw, Html.FROM_HTML_MODE_LEGACY).toString();
+        String plain = HtmlCompat.fromHtml(raw, HtmlCompat.FROM_HTML_MODE_LEGACY).toString();
         return plain.replaceAll("\\s+", " ").trim();
     }
 

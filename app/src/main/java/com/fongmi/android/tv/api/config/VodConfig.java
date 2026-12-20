@@ -18,6 +18,7 @@ import com.fongmi.android.tv.utils.UrlUtil;
 import com.github.catvod.bean.Doh;
 import com.github.catvod.bean.Header;
 import com.github.catvod.bean.Proxy;
+import com.github.catvod.utils.Asset;
 import com.github.catvod.utils.Json;
 import com.google.gson.JsonObject;
 
@@ -122,7 +123,10 @@ public class VodConfig extends BaseConfig {
 
     @Override
     protected void load(Config config) throws Throwable {
-        String json = Decoder.getJson(UrlUtil.convert(config.getUrl()), TAG);
+        String rawUrl = config.getUrl();
+        String json = rawUrl != null && rawUrl.startsWith("assets://")
+                ? Asset.read(rawUrl.substring("assets://".length()))
+                : Decoder.getJson(UrlUtil.convert(rawUrl), TAG);
         checkJson(config, Json.parse(json).getAsJsonObject());
     }
 

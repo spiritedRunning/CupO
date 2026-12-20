@@ -12,6 +12,7 @@ import android.os.Build;
 import android.os.IBinder;
 import android.provider.Settings;
 import android.text.Html;
+import androidx.core.text.HtmlCompat;
 import android.text.TextUtils;
 import android.view.View;
 import android.view.Window;
@@ -121,7 +122,7 @@ public class Util {
     public static String clean(String text) {
         if (!text.contains("<")) return text;
         StringBuilder sb = new StringBuilder();
-        text = Html.fromHtml(text, Html.FROM_HTML_MODE_LEGACY).toString().replace("\u00A0", " ").replace("\u3000", " ");
+        text = HtmlCompat.fromHtml(text, HtmlCompat.FROM_HTML_MODE_LEGACY).toString().replace("\u00A0", " ").replace("\u3000", " ");
         for (String line : text.split("\\r?\\n")) sb.append(line.trim()).append("\n");
         return substring(sb.toString()).trim();
     }

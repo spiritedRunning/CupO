@@ -1,0 +1,24 @@
+{
+  "sites": [
+    {"key": "cms_360zy", "name": "360资源", "type": 1, "api": "https://360zy.com/api.php/provide/vod/", "searchable": 1, "quickSearch": 1},
+    {"key": "cms_jyzy", "name": "金鹰资源", "type": 1, "api": "https://jyzyapi.com/provide/vod/", "searchable": 1, "quickSearch": 1},
+    {"key": "cms_modu", "name": "魔都资源", "type": 1, "api": "https://caiji.moduapi.cc/api.php/provide/vod/", "searchable": 1, "quickSearch": 1},
+    {"key": "cms_bfzy", "name": "暴风资源", "type": 1, "api": "https://bfzyapi.com/api.php/provide/vod/", "searchable": 1, "quickSearch": 1},
+    {"key": "cms_rycj", "name": "如意资源", "type": 1, "api": "https://cj.rycjapi.com/api.php/provide/vod/", "searchable": 1, "quickSearch": 1},
+    {"key": "cms_ikun", "name": "iKun资源", "type": 1, "api": "https://ikunzyapi.com/api.php/provide/vod/", "searchable": 1, "quickSearch": 1},
+    {"key": "cms_guangsu", "name": "光速资源", "type": 1, "api": "https://api.guangsuapi.com/api.php/provide/vod/", "searchable": 1, "quickSearch": 1},
+    {"key": "cms_hongniu", "name": "红牛资源", "type": 1, "api": "https://www.hongniuzy2.com/api.php/provide/vod/", "searchable": 1, "quickSearch": 1},
+    {"key": "cms_suoni", "name": "索尼资源", "type": 1, "api": "https://suoniapi.com/api.php/provide/vod/", "searchable": 1, "quickSearch": 1},
+    {"key": "cms_wujin", "name": "无尽资源", "type": 1, "api": "https://api.wujinapi.me/api.php/provide/vod/", "searchable": 1, "quickSearch": 1},
+    {"key": "cms_wwzy", "name": "旺旺资源", "type": 1, "api": "https://api.wwzy.tv/api.php/provide/vod/", "searchable": 1, "quickSearch": 1},
+    {"key": "cms_uku", "name": "U酷资源", "type": 1, "api": "https://api.ukuapi.com/api.php/provide/vod/", "searchable": 1, "quickSearch": 1},
+    {"key": "cms_1080", "name": "1080资源", "type": 1, "api": "http://api.1080zyku.com/inc/api.php/provide/vod/", "searchable": 1, "quickSearch": 1},
+    {"key": "cms_ffzy", "name": "非凡资源", "type": 1, "api": "https://api.ffzyapi.com/api.php/provide/vod", "searchable": 1, "quickSearch": 1},
+    {"key": "cms_lzi", "name": "量子资源", "type": 1, "api": "http://cj.lziapi.com/api.php/provide/vod/", "searchable": 1, "quickSearch": 1}
+  ],
+  "lives": [
+    {"name": "央视卫视地方高清 (主线)", "type": 0, "url": "https://gh-proxy.org/https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv4/result.m3u", "playerType": 1},
+    {"name": "央视卫视综合 (备用1)", "type": 0, "url": "https://gh-proxy.org/https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u", "playerType": 1},
+    {"name": "APTV 精选直播 (备用2)", "type": 0, "url": "https://down.nigx.cn/raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u", "playerType": 1}
+  ]
+}

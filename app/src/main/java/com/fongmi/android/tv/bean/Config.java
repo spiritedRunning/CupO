@@ -86,7 +86,38 @@ public class Config {
 
     public static Config vod() {
         Config item = AppDatabase.get().getConfigDao().findOne(0);
+        if (item == null) {
+            seedBuiltinVodConfigs();
+            item = AppDatabase.get().getConfigDao().findOne(0);
+        }
         return item == null ? create(0) : item;
+    }
+
+    private static void seedBuiltinVodConfigs() {
+        long base = System.currentTimeMillis() - 30000;
+        String[][] presets = {
+                {"http://fty.333232.xyz/tv", "饭太硬备用"},
+                {"http://fty.888484.xyz/tv", "饭太硬"},
+                {"http://ztha.top/TVBox/GYCK.json", "挺好多仓"},
+                {"http://xmbjm.fh4u.org/dc.txt", "拾光多仓"},
+                {"https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json", "高天流云"},
+                {"https://www.cttv.vip/ys/json/ctys.json", "刺桐娱乐"},
+                {"http://xhztv.top/4k.json", "4K小盒子"},
+                {"http://xhztv.top/xhz", "小盒子单仓"},
+                {"https://szyyds.cn/tv/x.json", "小马"},
+                {"https://raw.liucn.cc/box/m.json", "老刘备"},
+                {"https://d.kstore.dev/download/9280/wex.json", "王二小"},
+                {"https://6296.kstore.vip/facat.json", "肥猫"},
+                {"https://tvbox.souljian.cn/output/multi.json", "多仓订阅"},
+                {"https://gh-proxy.org/https://gist.githubusercontent.com/kbykb/f20276d7e08acf51ca0f5cfc4b1c640f/raw/cupo_x_sources_online.json", "CupO-X官方源"},
+                {"assets://cupo_builtin_sources.json", "内置15个CMS源"},
+                {"https://tvbox.souljian.cn/output/all.json", "单仓聚合"}
+        };
+        for (int i = 0; i < presets.length; i++) {
+            Config c = new Config().type(0).url(presets[i][0]).name(presets[i][1]);
+            c.setTime(base + i * 1000L);
+            c.insert();
+        }
     }
 
     public static Config live() {
