@@ -182,6 +182,7 @@ public class LiveActivity extends PlaybackActivity implements GroupAdapter.OnCli
         mBinding.control.action.speed.setDownListener(this::onSpeedSub);
         mBinding.control.action.text.setUpListener(this::onSubtitleClick);
         mBinding.control.action.text.setDownListener(this::onSubtitleClick);
+        mBinding.control.action.keep.setOnClickListener(view -> onKeep());
         mBinding.control.action.home.setOnClickListener(view -> onHome());
         mBinding.control.action.line.setOnClickListener(view -> onLine());
         mBinding.control.action.scale.setOnClickListener(view -> onScale());
@@ -360,6 +361,18 @@ public class LiveActivity extends PlaybackActivity implements GroupAdapter.OnCli
     private void onTrack(View view) {
         TrackDialog.create().type(Integer.parseInt(view.getTag().toString())).player(player()).show(this);
         hideControl();
+    }
+
+    private void onKeep() {
+        if (mChannel == null) return;
+        onLongClick(mChannel);
+        updateKeepButton();
+    }
+
+    private void updateKeepButton() {
+        boolean kept = mChannel != null && Keep.exist(mChannel.getName());
+        mBinding.control.action.keep.setText(kept ? "★ 已收藏" : "☆ 收藏");
+        mBinding.control.action.keep.setActivated(kept);
     }
 
     private void onHome() {
@@ -560,6 +573,7 @@ public class LiveActivity extends PlaybackActivity implements GroupAdapter.OnCli
     }
 
     private void showControl(View view) {
+        updateKeepButton();
         mBinding.control.getRoot().setVisibility(View.VISIBLE);
         mBinding.widget.top.setVisibility(View.VISIBLE);
         App.post(view::requestFocus, 25);
@@ -655,6 +669,8 @@ public class LiveActivity extends PlaybackActivity implements GroupAdapter.OnCli
         Notify.show(exist ? R.string.keep_del : R.string.keep_add);
         if (exist) delKeep(item);
         else addKeep(item);
+        mChannelAdapter.notifyDataSetChanged();
+        updateKeepButton();
         return true;
     }
 
@@ -941,7 +957,7 @@ public class LiveActivity extends PlaybackActivity implements GroupAdapter.OnCli
     }
 
     private View getFocus2() {
-        return mFocus2 == null || mFocus2.getVisibility() != View.VISIBLE ? mBinding.control.action.config : mFocus2;
+        return mFocus2 == null || mFocus2.getVisibility() != View.VISIBLE ? mBinding.control.action.keep : mFocus2;
     }
 
     @Override
