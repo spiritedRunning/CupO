@@ -145,8 +145,12 @@ public class LiveConfig extends BaseConfig {
 
     private void parseText(Config config, String text) {
         Live live = new Live(UrlUtil.getName(config.getUrl()), config.getUrl()).sync();
-        lives = new ArrayList<>(List.of(live));
         LiveParser.text(live, text);
+        if (live.getGroups().isEmpty()) {
+            initLive(config, new JsonObject());
+            return;
+        }
+        lives = new ArrayList<>(List.of(live));
         setHome(config, live, false);
     }
 
