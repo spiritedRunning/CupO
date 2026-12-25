@@ -94,8 +94,10 @@ public class LiveActivity extends PlaybackActivity implements GroupAdapter.OnCli
     private Runnable mR2;
     private Runnable mR3;
     private Runnable mR4;
+    private Runnable mR5;
     private Clock mClock;
     private View mFocus2;
+    private int mAutoSwitchCount;
     private int count;
 
     public static void start(Context context) {
@@ -164,6 +166,7 @@ public class LiveActivity extends PlaybackActivity implements GroupAdapter.OnCli
         mR2 = this::setTraffic;
         mR3 = this::hideInfo;
         mR4 = this::hideUI;
+        mR5 = this::autoSwitchSlowLine;
         setRecyclerView();
         setVideoView();
         setViewModel();
@@ -505,9 +508,12 @@ public class LiveActivity extends PlaybackActivity implements GroupAdapter.OnCli
         switch (state) {
             case Player.STATE_BUFFERING:
                 showProgress();
+                startSlowWatchdog();
                 break;
             case Player.STATE_READY:
                 hideProgress();
+                cancelSlowWatchdog();
+                mAutoSwitchCount = 0;
                 player().reset();
                 break;
             case Player.STATE_ENDED:
@@ -702,6 +708,8 @@ public class LiveActivity extends PlaybackActivity implements GroupAdapter.OnCli
     }
 
     private void setChannel(Channel item) {
+        mAutoSwitchCount = 0;
+        cancelSlowWatchdog();
         App.post(mR0, 100);
         mChannel = item;
         setArtwork();
@@ -754,6 +762,26 @@ public class LiveActivity extends PlaybackActivity implements GroupAdapter.OnCli
         player().clear();
         player().stop();
         showProgress();
+        startSlowWatchdog();
+    }
+
+    private void startSlowWatchdog() {
+        cancelSlowWatchdog();
+        if (mChannel != null && !mChannel.isOnly() && mAutoSwitchCount < mChannel.getUrls().size() - 1) {
+            App.post(mR5, 5000);
+        }
+    }
+
+    private void cancelSlowWatchdog() {
+        App.removeCallbacks(mR5);
+    }
+
+    private void autoSwitchSlowLine() {
+        if (isFinishing() || isDestroyed() || mChannel == null || mChannel.isOnly()) return;
+        if (mAutoSwitchCount >= mChannel.getUrls().size() - 1) return;
+        mAutoSwitchCount++;
+        Notify.show("当前线路较慢，自动切换下一线路");
+        nextLine(true);
     }
 
     private void start(Result result) {
@@ -1056,6 +1084,7 @@ public class LiveActivity extends PlaybackActivity implements GroupAdapter.OnCli
     @Override
     protected void onStop() {
         super.onStop();
+        cancelSlowWatchdog();
         if (Setting.isBackgroundOff()) mClock.stop();
     }
 
@@ -1077,7 +1106,7 @@ public class LiveActivity extends PlaybackActivity implements GroupAdapter.OnCli
     protected void onDestroy() {
         mClock.release();
         Source.get().exit();
-        App.removeCallbacks(mR0, mR1, mR2, mR3, mR4);
+        App.removeCallbacks(mR0, mR1, mR2, mR3, mR4, mR5);
         mViewModel.url().removeObserver(mObserveUrl);
         mViewModel.epg().removeObserver(mObserveEpg);
         super.onDestroy();
