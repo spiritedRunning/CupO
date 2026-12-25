@@ -188,9 +188,9 @@ public class LiveConfig extends BaseConfig {
         String spider = Json.safeString(object, "spider");
         BaseLoader.get().parseJar(spider, false);
         List<Live> merged = new ArrayList<>();
-        merged.add(new Live("央视卫视苏州地方台 (主线)", "https://gh-proxy.org/https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv4/result.m3u"));
-        merged.add(new Live("央视卫视苏州地方台 (CDN镜像)", "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/ipv4/result.m3u"));
-        merged.add(new Live("苏州4K / 国内高清 (备用)", "https://cdn.jsdelivr.net/gh/vbskycn/iptv@master/tv/iptv4.m3u"));
+        merged.add(new Live("内置高清电视 (苏州/央视/卫视)", "assets://cupo_builtin_live.m3u"));
+        merged.add(new Live("在线更新源 (主线)", "https://gh-proxy.org/https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv4/result.m3u"));
+        merged.add(new Live("在线更新源 (备用)", "https://cdn.jsdelivr.net/gh/vbskycn/iptv@master/tv/iptv4.m3u"));
         for (com.google.gson.JsonElement e : Json.safeListElement(object, "lives")) {
             Live item = Live.objectFrom(e, spider);
             if (!item.getName().isEmpty() && !merged.contains(item)) merged.add(item);

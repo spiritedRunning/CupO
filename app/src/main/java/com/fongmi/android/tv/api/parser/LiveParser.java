@@ -54,6 +54,7 @@ public class LiveParser {
 
     private static String getText(Live live) throws Exception {
         if (!live.getApi().isEmpty()) return live.spider().liveContent(live.getUrl());
+        if (live.getUrl().startsWith("assets://")) return com.github.catvod.utils.Asset.read(live.getUrl().substring(9));
         return OkHttp.string(UrlUtil.convert(live.getUrl()), live.getHeaders());
     }
 
