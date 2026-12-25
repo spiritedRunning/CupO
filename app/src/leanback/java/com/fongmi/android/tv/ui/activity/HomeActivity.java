@@ -187,8 +187,8 @@ public class HomeActivity extends BaseActivity implements ConfigCallback, SiteCa
         if (fSetting instanceof CinemaSettingFragment) mSettingFragment = (CinemaSettingFragment) fSetting;
 
         FragmentTransaction tx = getSupportFragmentManager().beginTransaction();
-        if (!mHomeFragment.isAdded()) tx.add(R.id.contentContainer, mHomeFragment, TAG_HOME);
-        if (!mBrowseFragment.isAdded()) tx.add(R.id.contentContainer, mBrowseFragment, TAG_BROWSE);
+        if (fHome == null) tx.add(R.id.contentContainer, mHomeFragment, TAG_HOME);
+        if (fBrowse == null) tx.add(R.id.contentContainer, mBrowseFragment, TAG_BROWSE);
         tx.show(mHomeFragment).hide(mBrowseFragment);
         if (mSearchFragment != null && mSearchFragment.isAdded()) tx.hide(mSearchFragment);
         if (mLibraryFragment != null && mLibraryFragment.isAdded()) tx.hide(mLibraryFragment);
