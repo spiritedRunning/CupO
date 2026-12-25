@@ -114,9 +114,11 @@ public class LiveConfig extends BaseConfig {
 
     @Override
     protected void load(Config config) throws Throwable {
-        String json = Decoder.getJson(UrlUtil.convert(config.getUrl()), TAG);
+        String url = config.getUrl();
+        String json = url.startsWith("assets://") ? Decoder.getJson(url, TAG) : Decoder.getJson(UrlUtil.convert(url), TAG);
         if (Json.isObj(json)) checkJson(config, Json.parse(json).getAsJsonObject());
-        else parseText(config, json);
+        else if (!json.trim().isEmpty()) parseText(config, json);
+        else initLive(config, new JsonObject());
     }
 
     @Override
