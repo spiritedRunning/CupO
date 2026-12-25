@@ -340,7 +340,7 @@
                     <com.google.android.material.textview.MaterialTextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="直播接口配置（长按编辑）"
+                        android:text="电视接口配置（长按编辑）"
                         android:textColor="@color/cupo_text_primary"
                         android:textSize="14sp"
                         android:textStyle="bold" />
@@ -375,7 +375,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="直播源列表与历史"
+                        android:text="电视源列表与历史"
                         android:textColor="@color/cupo_text_primary"
                         android:textSize="14sp"
                         android:textStyle="bold" />

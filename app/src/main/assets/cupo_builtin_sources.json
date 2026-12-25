@@ -17,8 +17,8 @@
     {"key": "cms_lzi", "name": "量子资源", "type": 1, "api": "http://cj.lziapi.com/api.php/provide/vod/", "searchable": 1, "quickSearch": 1}
   ],
   "lives": [
-    {"name": "央视卫视地方高清 (主线)", "type": 0, "url": "https://gh-proxy.org/https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv4/result.m3u", "playerType": 1},
-    {"name": "央视卫视综合 (备用1)", "type": 0, "url": "https://gh-proxy.org/https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u", "playerType": 1},
-    {"name": "APTV 精选直播 (备用2)", "type": 0, "url": "https://down.nigx.cn/raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u", "playerType": 1}
+    {"name": "央视卫视苏州地方台 (主线)", "type": 0, "url": "https://gh-proxy.org/https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv4/result.m3u", "playerType": 1},
+    {"name": "央视卫视苏州地方台 (CDN镜像)", "type": 0, "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/ipv4/result.m3u", "playerType": 1},
+    {"name": "苏州4K / 国内高清 (备用)", "type": 0, "url": "https://cdn.jsdelivr.net/gh/vbskycn/iptv@master/tv/iptv4.m3u", "playerType": 1}
   ]
 }
